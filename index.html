@@ -1,52 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, maximum-escale=1.0, minimum-escale=1.0, initial-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2eded" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,400;0,600;0,800;1,100;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="img/coffee-gb4d42608d_1920.jpg" />
     <link rel="stylesheet" href="css/estilos.css" />
 
-    <title>Cafe Orluz</title>
+    <meta name="description" content="Finca El Jazmín: café Caturra, Bourbon Rosado y Castillo cultivado a 1.700 m en Santuario, Risaralda, en las laderas del Parque Nacional Natural Tatamá." />
+    <title>Finca El Jazmín, Café Orluz</title>
   </head>
   <body>
-    <header>
-      <div class="contenedor">
-        <nav class="menu">
-          <a href="#" id="btn-acerca-de">Acerca de</a>
-          <a href="#" id="btn-productos">Productos</a>
-          <a href="#" id="btn-galeria">Galeria</a>
-          <a href="#" id="btn-ubicacion">Ubicación</a>
-        </nav>
-        <div class="textos">
-          <h1 class="nombre">Finca <span>Orluz</span></h1>
-          <h3>Laboratorio Agronomico</h3>
+    <!-- Barra de progreso: "madura" de verde a rojo al hacer scroll -->
+    <div class="progreso" aria-hidden="true"><span></span></div>
+
+    <header class="hero" id="inicio">
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio" class="marca">El Jazmín</a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links">
+          <span></span><span></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+        <div class="menu-links" id="menu-links">
+          <a href="#acerca-de" id="btn-acerca-de">Acerca de</a>
+          <a href="#variedades" id="btn-variedades">Variedades</a>
+          <a href="#procesos" id="btn-procesos">Procesos</a>
+          <a href="#menu" id="btn-productos">Productos</a>
+          <a href="#galeria" id="btn-galeria">Galería</a>
+          <a href="#ubicacion" id="btn-ubicacion">Ubicación</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <p class="hero-lugar">Finca cafetera en Santuario, Risaralda</p>
+          <h1 class="nombre" aria-label="Finca El Jazmín">
+            <span class="palabra el" aria-hidden="true">El</span>
+            <span class="palabra jazmin" aria-hidden="true">Jazmín</span>
+          </h1>
+          <p class="hero-lead">
+            Café de altura cultivado a 1.700 metros, en las laderas del Parque
+            Nacional Natural Tatamá. Caturra, Bourbon Rosado y Castillo,
+            recogidos a mano cereza por cereza.
+          </p>
+          <div class="hero-acciones">
+            <a href="#variedades" class="boton">Conocer las variedades</a>
+            <a href="#menu" class="enlace">Ver productos</a>
+          </div>
+        </div>
+
+        <figure class="hero-foto">
+          <div class="hero-foto-marco">
+            <img
+              src="img/coffee-gb4d42608d_1920.jpg"
+              alt="Rama de café con cerezas rojas maduras y algunas aún verdes"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>Cereza madura junto a la que aún espera su punto.</figcaption>
+        </figure>
+
+        <div class="altimetro" aria-hidden="true">
+          <div class="altimetro-escala">
+            <span style="--h: 100%">4.000</span>
+            <span style="--h: 66.66%">3.000</span>
+            <span style="--h: 33.33%">2.000</span>
+            <span style="--h: 0%">1.000</span>
+          </div>
+          <div class="altimetro-marca" style="--h: 23.33%">
+            <strong><span class="altimetro-num">1.700</span> m</strong>
+            <small>sobre el nivel del mar</small>
+          </div>
         </div>
       </div>
+
+      <svg class="hero-ladera" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ladera-lejos" d="M0 150 C180 130 320 120 460 96 S760 40 900 30 S1180 60 1440 90 L1440 200 L0 200 Z" />
+        <path class="ladera-cerca" d="M0 180 C200 168 380 150 560 146 S900 120 1080 128 S1320 150 1440 140 L1440 200 L0 200 Z" />
+      </svg>
+
+      <a href="#acerca-de" class="bajar" aria-label="Ir a Acerca de">
+        <span class="bajar-linea"></span>
+      </a>
     </header>
+
     <section class="main">
       <section class="acerca-de" id="acerca-de">
         <div class="contenedor">
           <div class="foto">
-            <img src="img/acercade.jpg" alt="" />
+            <img src="img/acercade.jpg" alt="Granos de café de la finca El Jazmín" />
           </div>
           <article>
             <h3 id="acercadeposicion">Acerca de</h3>
             <p>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quod
-              voluptatem praesentium molestias, omnis, ducimus consequuntur amet
-              illum quo itaque unde quidem voluptas sunt. Quisquam nesciunt
-              commodi, doloremque magnam quasi beatae?
+              En Santuario, Risaralda, sobre las laderas que suben hacia el
+              Parque Nacional Natural Tatamá, está la finca El Jazmín. A 1.700
+              metros sobre el nivel del mar, entre neblina, días templados y
+              noches frescas, el café madura despacio y concentra sus azúcares.
+            </p>
+            <p>
+              Cultivamos Caturra, Bourbon Rosado y Castillo, y recogemos a mano
+              solo la cereza madura. En Orluz, nuestro laboratorio agronómico,
+              probamos procesos, medimos y catamos cada lote para que la taza
+              cuente de dónde viene.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section class="origen" id="origen" aria-labelledby="origen-titulo">
+        <div class="contenedor">
+          <div class="origen-texto">
+            <h3 class="titulo" id="origen-titulo">Una finca a la sombra del Tatamá</h3>
+            <p>
+              El Tatamá es uno de los parques naturales menos intervenidos de
+              Colombia: bosque de niebla y páramo que guardan el agua de toda la
+              región. Sus laderas bajan hasta Santuario, uno de los municipios
+              del Paisaje Cultural Cafetero.
+            </p>
+            <p>
+              A esta altura la temperatura ronda los 18 a 20 °C, llueve con
+              generosidad y el suelo volcánico es rico en materia orgánica. Son
+              condiciones para un café de acidez brillante y aroma limpio.
+            </p>
+          </div>
+
+          <figure class="perfil">
+            <svg viewBox="0 0 1200 400" role="img" aria-labelledby="perfil-desc">
+              <desc id="perfil-desc">
+                Perfil de la montaña: la finca El Jazmín a 1.700 metros, en la
+                ladera que sube hasta el cerro Tatamá, a más de 4.000 metros.
+              </desc>
+              <defs>
+                <linearGradient id="ladera" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#abbf60" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="#abbf60" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="perfil-guias">
+                <line x1="0" x2="1200" y1="300" y2="300" /><text x="0" y="294">1.000 m</text>
+                <line x1="0" x2="1200" y1="220" y2="220" /><text x="0" y="214">2.000 m</text>
+                <line x1="0" x2="1200" y1="140" y2="140" /><text x="0" y="134">3.000 m</text>
+                <line x1="0" x2="1200" y1="60" y2="60" /><text x="0" y="54">4.000 m</text>
+              </g>
+              <path
+                class="perfil-area"
+                d="M0 292 C80 286 160 270 240 256 S330 244 360 244 C440 238 500 222 570 200 S700 160 760 140 S880 100 940 80 S1040 46 1080 42 S1160 58 1200 66 L1200 400 L0 400 Z"
+              />
+              <path
+                class="perfil-linea"
+                d="M0 292 C80 286 160 270 240 256 S330 244 360 244 C440 238 500 222 570 200 S700 160 760 140 S880 100 940 80 S1040 46 1080 42 S1160 58 1200 66"
+              />
+              <g class="perfil-marca finca-marca" transform="translate(360 244)">
+                <line x1="0" y1="0" x2="0" y2="-70" />
+                <circle r="9" />
+                <text x="14" y="-76">Finca El Jazmín</text>
+                <text x="14" y="-54" class="perfil-alt">1.700 m</text>
+              </g>
+              <g class="perfil-marca cima-marca" transform="translate(1080 42)">
+                <circle r="6" />
+                <text x="-14" y="30" text-anchor="end">Cerro Tatamá</text>
+                <text x="-14" y="52" text-anchor="end" class="perfil-alt">más de 4.000 m</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="variedades" id="variedades" aria-labelledby="variedades-titulo">
+        <div class="contenedor">
+          <h3 class="titulo" id="variedades-titulo">Variedades</h3>
+          <p class="intro">
+            Tres variedades en un mismo lote de montaña. Cada una madura a su
+            ritmo y llega a la taza con un carácter propio.
+          </p>
+          <div class="variedades-grid">
+            <article class="variedad" style="--fruto: #bf1120">
+              <svg class="cerezas" viewBox="0 0 120 80" aria-hidden="true">
+                <path class="rama" d="M4 18 C40 10 80 12 116 22" />
+                <circle cx="30" cy="42" r="15" /><circle cx="58" cy="50" r="16" /><circle cx="88" cy="42" r="14" />
+              </svg>
+              <h4>Caturra</h4>
+              <p class="variedad-origen">Mutación natural del Bourbon</p>
+              <p>
+                Planta baja y compacta que se da bien en ladera. En taza es
+                brillante: acidez cítrica, cuerpo medio y un dulzor de panela que
+                se queda.
+              </p>
+              <p class="notas">Naranja, panela, chocolate de leche</p>
+            </article>
+            <article class="variedad" style="--fruto: #e07f8a">
+              <svg class="cerezas" viewBox="0 0 120 80" aria-hidden="true">
+                <path class="rama" d="M4 18 C40 10 80 12 116 22" />
+                <circle cx="30" cy="42" r="15" /><circle cx="58" cy="50" r="16" /><circle cx="88" cy="42" r="14" />
+              </svg>
+              <h4>Bourbon Rosado</h4>
+              <p class="variedad-origen">La cereza que madura en rosa</p>
+              <p>
+                Escasa y delicada, su fruto pasa del verde a un rosa salmón. Es la
+                joya del lote: floral, frutal y de una acidez jugosa.
+              </p>
+              <p class="notas">Jazmín, durazno, frutos rojos</p>
+            </article>
+            <article class="variedad" style="--fruto: #8c0a16">
+              <svg class="cerezas" viewBox="0 0 120 80" aria-hidden="true">
+                <path class="rama" d="M4 18 C40 10 80 12 116 22" />
+                <circle cx="30" cy="42" r="15" /><circle cx="58" cy="50" r="16" /><circle cx="88" cy="42" r="14" />
+              </svg>
+              <h4>Castillo</h4>
+              <p class="variedad-origen">Desarrollada en Colombia por Cenicafé</p>
+              <p>
+                Resistente a la roya y generosa en producción. Sostiene la finca
+                y da una taza balanceada, de cuerpo redondo y final limpio.
+              </p>
+              <p class="notas">Caramelo, nuez, frutas amarillas</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="procesos" id="procesos" aria-labelledby="procesos-titulo">
+        <div class="contenedor">
+          <h3 class="titulo" id="procesos-titulo">Del árbol a la taza</h3>
+          <ol class="pasos">
+            <li>
+              <span class="paso-num">1</span>
+              <h4>Recolección selectiva</h4>
+              <p>Pasamos varias veces por cada árbol y solo tomamos la cereza en su punto.</p>
+            </li>
+            <li>
+              <span class="paso-num">2</span>
+              <h4>Flotación y selección</h4>
+              <p>En agua separamos los granos vanos y retiramos a mano los defectuosos.</p>
+            </li>
+            <li>
+              <span class="paso-num">3</span>
+              <h4>Beneficio</h4>
+              <p>Según el lote, el grano sigue el camino lavado, honey o natural.</p>
+            </li>
+            <li>
+              <span class="paso-num">4</span>
+              <h4>Secado lento</h4>
+              <p>En marquesina, removido a diario, hasta llegar a 10–12 % de humedad.</p>
+            </li>
+            <li>
+              <span class="paso-num">5</span>
+              <h4>Reposo y trilla</h4>
+              <p>El pergamino descansa para estabilizarse y luego se trilla.</p>
+            </li>
+            <li>
+              <span class="paso-num">6</span>
+              <h4>Catación y tueste</h4>
+              <p>Catamos cada lote y definimos un perfil de tueste que respete su origen.</p>
+            </li>
+          </ol>
+
+          <div class="metodos">
+            <article>
+              <h4>Lavado</h4>
+              <p>
+                Despulpamos, fermentamos en tanque y lavamos con agua de montaña.
+                El resultado es una taza limpia y transparente, donde la
+                variedad se nota.
+              </p>
+            </article>
+            <article>
+              <h4>Honey</h4>
+              <p>
+                Despulpamos pero dejamos parte del mucílago pegado al grano
+                durante el secado. Gana dulzor, cuerpo y notas de fruta madura.
+              </p>
+            </article>
+            <article>
+              <h4>Natural</h4>
+              <p>
+                La cereza entera se seca al sol durante semanas. La fruta
+                impregna la semilla: una taza intensa, vinosa y afrutada.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -54,138 +292,121 @@
         <div class="contenedor">
           <h3 class="titulo" id="productos">Productos</h3>
           <div class="contenedor-menu">
-            <div class="contenedor-menu2">
-              <article>
-                <p class="categoria">Cafe tostado</p>
-                <div class="producto">
-                  <p class="nombre">Cafe Honey</p>
-                  <p class="precio">$15</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-                <div class="producto">
-                  <p class="nombre">Cafe Natural</p>
-                  <p class="precio">$18</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-                <div class="producto">
-                  <p class="nombre">Cafe lavado</p>
-                  <p class="precio">$13</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-                <div class="producto">
-                  <p class="nombre">Blend Tatama</p>
-                  <p class="precio">$15</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-              </article>
-              <article>
-                <p class="categoria">Esencias</p>
-                <div class="producto">
-                  <p class="nombre">Romero</p>
-                  <p class="precio">$15</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-                <div class="producto">
-                  <p class="nombre">Yuyo quemado</p>
-                  <p class="precio">$18</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-              </article>
-              <article>
-                <p class="categoria">Aprovechamiento de residuos</p>
-                <div class="producto">
-                  <p class="nombre">Abono granulado</p>
-                  <p class="precio">$15</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-                <div class="producto">
-                  <p class="nombre">Humus Liquido</p>
-                  <p class="precio">$18</p>
-                  <p class="descripcion">
-                    Excepturi placeat debitis dolorum voluptatibus eius nemo
-                    deserunt nesciunt assumenda!
-                  </p>
-                </div>
-              </article>
-            </div>
+            <article>
+              <p class="categoria">Café tostado</p>
+              <p class="categoria-nota">Libra de 500 g, en grano o molido</p>
+              <div class="producto">
+                <p class="nombre">Café Honey</p>
+                <p class="precio">$15</p>
+                <p class="descripcion">
+                  Secado con parte del mucílago. Dulzor de panela, cuerpo sedoso y notas de fruta madura.
+                </p>
+              </div>
+              <div class="producto">
+                <p class="nombre">Café Natural</p>
+                <p class="precio">$18</p>
+                <p class="descripcion">
+                  La cereza entera se seca al sol. Taza intensa y afrutada, con recuerdos de vino y cacao.
+                </p>
+              </div>
+              <div class="producto">
+                <p class="nombre">Café lavado</p>
+                <p class="precio">$13</p>
+                <p class="descripcion">
+                  Fermentado y lavado con agua de montaña. Acidez cítrica, limpia, y final a caramelo.
+                </p>
+              </div>
+              <div class="producto">
+                <p class="nombre">Blend Tatama</p>
+                <p class="precio">$15</p>
+                <p class="descripcion">
+                  Caturra, Castillo y Bourbon Rosado en una sola taza. Balanceado, para todos los días.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="categoria">Esencias</p>
+              <p class="categoria-nota">Hechas con plantas de la finca</p>
+              <div class="producto">
+                <p class="nombre">Romero</p>
+                <p class="precio">$15</p>
+                <p class="descripcion">
+                  Destilada del romero que crece entre los cafetales. Aroma herbal, fresco y resinoso.
+                </p>
+              </div>
+              <div class="producto">
+                <p class="nombre">Yuyo quemado</p>
+                <p class="precio">$18</p>
+                <p class="descripcion">
+                  Hierbas aromáticas tostadas con azúcar caramelizada. Infusión de sabor suave y ahumado.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="categoria">Aprovechamiento de residuos</p>
+              <p class="categoria-nota">Nada del café se pierde</p>
+              <div class="producto">
+                <p class="nombre">Abono granulado</p>
+                <p class="precio">$15</p>
+                <p class="descripcion">
+                  Pulpa de café compostada y granulada. Devuelve al suelo lo que el cultivo le pidió.
+                </p>
+              </div>
+              <div class="producto">
+                <p class="nombre">Humus líquido</p>
+                <p class="precio">$18</p>
+                <p class="descripcion">
+                  Lixiviado del lombricompost de pulpa y mucílago. Nutre huertas, jardines y plantas de casa.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="galeria" id="galeria">
-        <div class="foto">
-          <img src="img/galeria/img1.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img2.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img3.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img4.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img5.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img6.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img7.jpg" alt="" />
-        </div>
-        <div class="foto">
-          <img src="img/galeria/img8.jpg" alt="" />
-        </div>
+      <section class="galeria" id="galeria" aria-label="Galería">
+        <button class="foto" data-index="0"><img src="img/galeria/img1.jpg" alt="Foto de la finca 1" loading="lazy" /></button>
+        <button class="foto" data-index="1"><img src="img/galeria/img2.jpg" alt="Foto de la finca 2" loading="lazy" /></button>
+        <button class="foto" data-index="2"><img src="img/galeria/img3.jpg" alt="Foto de la finca 3" loading="lazy" /></button>
+        <button class="foto" data-index="3"><img src="img/galeria/img4.jpg" alt="Foto de la finca 4" loading="lazy" /></button>
+        <button class="foto" data-index="4"><img src="img/galeria/img5.jpg" alt="Foto de la finca 5" loading="lazy" /></button>
+        <button class="foto" data-index="5"><img src="img/galeria/img6.jpg" alt="Foto de la finca 6" loading="lazy" /></button>
+        <button class="foto" data-index="6"><img src="img/galeria/img7.jpg" alt="Foto de la finca 7" loading="lazy" /></button>
+        <button class="foto" data-index="7"><img src="img/galeria/img8.jpg" alt="Foto de la finca 8" loading="lazy" /></button>
       </section>
 
       <section class="ubicacion" id="ubicacion">
         <div class="contenedor">
           <h3 class="titulo">Ubicación</h3>
-          <div class="direccion">
-            <p class="calle">Calle 5 #4-39</p>
-            <p class="telefono">3687-777</p>
-            <p class="correo">correoo [arroba] orluz.com</p>
-          </div>
+          <div class="ubicacion-grid">
+            <div class="direccion">
+              <p class="calle">Calle 5 #4-39</p>
+              <p class="municipio">Santuario, Risaralda, Colombia</p>
+              <p class="telefono"><a href="tel:3687777">3687-777</a></p>
+              <p class="correo">correoo [arroba] orluz.com</p>
+            </div>
 
-          <div class="horarios">
-            <h4>Horarios</h4>
-            <p class="entre-semana">
-              Lunes a Viernes <br />
-              8:00 am - 7:00 pm
-            </p>
-            <p class="sabado">
-              Sabado <br />
-              8:00 am - 3:00 pm
-            </p>
+            <div class="horarios">
+              <h4>Horarios</h4>
+              <div class="horarios-filas">
+                <p class="entre-semana">
+                  <span>Lunes a Viernes</span>
+                  8:00 am – 7:00 pm
+                </p>
+                <p class="sabado">
+                  <span>Sábado</span>
+                  8:00 am – 3:00 pm
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="mapa">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2811.2644273967926!2d-75.70012766097538!3d4.8166497891081725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38874e83b5ec0b%3A0x3fffad06a43c2a7!2sHospital%20Universitario%20San%20Jorge%20de%20Pereira!5e0!3m2!1ses-419!2sco!4v1661726674798!5m2!1ses-419!2sco"
+          title="Mapa de Santuario, Risaralda"
+          src="https://maps.google.com/maps?q=Santuario%2C%20Risaralda%2C%20Colombia&amp;z=12&amp;output=embed"
           width="1600"
           height="550"
           style="border: 0"
@@ -195,16 +416,28 @@
         ></iframe>
       </section>
     </section>
+
     <footer>
       <div class="contenedor">
         <div class="copyright">
+          <p class="pie-finca">Finca El Jazmín, Santuario, Risaralda. Café de las laderas del Tatamá.</p>
           <p>Copyright BlueMountain Designs @ 2022</p>
         </div>
       </div>
     </footer>
 
-    <script src="js/jquery-3.6.0.js"></script>
-    <script src="js/code.js"></script>
-    <script src="js/parallas.js"></script>
+    <!-- Visor de galería -->
+    <div class="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+      <button class="visor-cerrar" aria-label="Cerrar">×</button>
+      <button class="visor-nav visor-prev" aria-label="Foto anterior">‹</button>
+      <img class="visor-img" src="" alt="" />
+      <button class="visor-nav visor-next" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <!-- Animación: GSAP + ScrollTrigger + Lenis (scroll suave) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
